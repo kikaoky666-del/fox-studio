@@ -15,14 +15,21 @@ audioFile.addEventListener("change", () => {
   fileName.textContent = "Memuat: " + file.name;
 
   audioPreview.src = URL.createObjectURL(file);
+  audioPreview.load();
 
   audioPreview.addEventListener("loadedmetadata", () => {
-    fileName.textContent = "Siap diputar: " + file.name;
+    fileName.textContent = "Berhasil: " + file.name;
     sendBtn.disabled = false;
   });
 
   audioPreview.addEventListener("error", () => {
-    fileName.textContent = "Format audio tidak didukung atau file rusak";
+    let kode = "tidak diketahui";
+
+    if (audioPreview.error) {
+      kode = audioPreview.error.code;
+    }
+
+    fileName.textContent = "Gagal memutar. Kode error: " + kode;
     sendBtn.disabled = true;
   });
 });

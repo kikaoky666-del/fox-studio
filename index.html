@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fox Animation Studio</title>
+</head>
+
+<body>
+  <h1>Fox Animation Studio</h1>
+
+  <p>Unggah audio ide animasi fox kamu</p>
+
+  <input type="file" id="audioFile" accept="audio/*">
+
+  <p id="fileName">Belum ada file dipilih</p>
+
+  <audio id="audioPreview" controls></audio>
+
+  <button id="sendBtn" disabled>Kirim Audio</button>
+
+  <script>
+    const audioFile = document.getElementById("audioFile");
+    const audioPreview = document.getElementById("audioPreview");
+    const fileName = document.getElementById("fileName");
+    const sendBtn = document.getElementById("sendBtn");
+
+    audioFile.addEventListener("change", () => {
+      const file = audioFile.files[0];
+
+      if (!file) return;
+
+      fileName.textContent = "File: " + file.name;
+
+      audioPreview.src = URL.createObjectURL(file);
+      audioPreview.load();
+    });
+  </script>
+</body>
+</html>
