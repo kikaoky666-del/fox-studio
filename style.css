@@ -1,0 +1,68 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0d1117;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #9fb3c8;
+  margin: 12px 0;
+}
+
+.upload-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: #ff7a18;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+#audioFile {
+  display: none;
+}
+
+audio {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.send {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  background: #1f6feb;
+  color: #fff;
+  font-weight: 700;
+}
+
+.send:disabled {
+  background: #30363d;
+  color: #8b949e;
+}
